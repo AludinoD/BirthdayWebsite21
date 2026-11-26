@@ -166,11 +166,12 @@
         <!-- 3 Surprise Options -->
         <nav class="options-grid" aria-label="Birthday Surprises">
           <!-- Option 1: Flowers (Coming Soon) -->
-          <button
-            type="button"
-            class="option-tile is-soon animate-item"
+          <!-- Option 1: Flowers (Active Page) -->
+          <a
+            href="pages/flowers.html"
+            class="option-tile is-featured animate-item"
             style="--stagger: 3"
-            data-soon="Flowers"
+            data-nav-link
           >
             <div class="option-icon">
               <svg
@@ -196,10 +197,24 @@
             </div>
             <div class="option-info">
               <span class="option-name">Flowers</span>
-              <span class="option-desc">A bouquet just for you</span>
+              <span class="option-desc">Build &amp; save your own bouquet</span>
             </div>
-            <span class="option-tag">Next</span>
-          </button>
+            <span class="option-arrow" aria-hidden="true">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                width="18"
+                height="18"
+              >
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </span>
+          </a>
 
           <!-- Option 2: Message (Active Page) -->
           <a

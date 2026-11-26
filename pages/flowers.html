@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>21st Chapter — 3D Bouquet Studio</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="../css/shared.css" />
+    <link rel="stylesheet" href="../css/flowers.css" />
+
+    <!-- Three.js for True 3D Rendering -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  </head>
+  <body>
+    <div class="ambient-bg" aria-hidden="true">
+      <div class="glow glow-top"></div>
+      <div class="glow glow-bottom"></div>
+    </div>
+
+    <main class="flowers-container">
+      <!-- Top Navigation Bar -->
+      <nav class="top-bar">
+        <a href="../index.html" class="back-btn" id="backBtn">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            width="18"
+            height="18"
+          >
+            <line x1="19" y1="12" x2="5" y2="12"></line>
+            <polyline points="12 19 5 12 12 5"></polyline>
+          </svg>
+          <span>Back to Menu</span>
+        </a>
+        <span class="stem-counter" id="stemCounter">0 / 12 Stems</span>
+      </nav>
+
+      <!-- MAIN 3D BOUQUET STUDIO CARD -->
+      <section
+        class="page-view studio-card is-active is-entering"
+        id="studioCard"
+        aria-label="3D Bouquet Builder"
+      >
+        <header class="studio-header animate-item" style="--stagger: 1">
+          <div class="badge">
+            <svg viewBox="0 0 24 24" fill="currentColor" width="14" height="14">
+              <path
+                d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"
+              />
+            </svg>
+            <span id="stageBadgeText">3D Birthday Florist</span>
+          </div>
+          <h1 class="studio-title" id="studioTitle">Build Your Bouquet</h1>
+          <p class="studio-sub" id="studioSub">
+            Tap flowers below to sculpt your 3D bouquet
+          </p>
+        </header>
+
+        <!-- REAL-TIME 3D WEBGL VIEWPORT -->
+        <div
+          class="webgl-stage animate-item"
+          style="--stagger: 2"
+          id="webglStage"
+        >
+          <canvas id="bouquetCanvas"></canvas>
+
+          <div class="stage-overlay-top">
+            <button
+              type="button"
+              class="spin-toggle-btn is-spinning"
+              id="spinToggleBtn"
+              aria-pressed="true"
+            >
+              <span class="spin-dot" aria-hidden="true"></span>
+              <span id="spinToggleLabel">360° Spin: On</span>
+            </button>
+            <span class="hint-pill" id="orbitHint"
+              >Drag • Tap 3D to toggle</span
+            >
+          </div>
+
+          <div class="empty-3d-prompt" id="emptyPrompt">
+            <span>Select flowers below to watch them bloom in 3D</span>
+          </div>
+        </div>
+
+        <!-- BUILDER CONTROLS (Hidden when in Final Showcase Mode) -->
+        <div class="builder-panel" id="builderPanel">
+          <div
+            class="flower-palette animate-item"
+            style="--stagger: 3"
+            role="group"
+            aria-label="Choose Flowers"
+          >
+            <button type="button" class="flower-chip" data-flower="red-rose">
+              <span class="flower-swatch swatch-red-rose"></span>
+              <span class="flower-label">Red Rose</span>
+              <span class="flower-meaning">Deep Love</span>
+            </button>
+
+            <button type="button" class="flower-chip" data-flower="pink-rose">
+              <span class="flower-swatch swatch-pink-rose"></span>
+              <span class="flower-label">Pink Rose</span>
+              <span class="flower-meaning">Sweetness</span>
+            </button>
+
+            <button type="button" class="flower-chip" data-flower="hydrangea">
+              <span class="flower-swatch swatch-hydrangea"></span>
+              <span class="flower-label">Hydrangea</span>
+              <span class="flower-meaning">Devotion</span>
+            </button>
+
+            <button type="button" class="flower-chip" data-flower="peony">
+              <span class="flower-swatch swatch-peony"></span>
+              <span class="flower-label">Blush Peony</span>
+              <span class="flower-meaning">Romance</span>
+            </button>
+
+            <button type="button" class="flower-chip" data-flower="tulip">
+              <span class="flower-swatch swatch-tulip"></span>
+              <span class="flower-label">Crimson Tulip</span>
+              <span class="flower-meaning">Forever</span>
+            </button>
+
+            <button
+              type="button"
+              class="flower-chip"
+              data-flower="babys-breath"
+            >
+              <span class="flower-swatch swatch-babys-breath"></span>
+              <span class="flower-label">Baby's Breath</span>
+              <span class="flower-meaning">Pure Heart</span>
+            </button>
+          </div>
+
+          <!-- Wrap Color Picker + Presets + Stem Undo/Clear -->
+          <div class="builder-controls animate-item" style="--stagger: 4">
+            <div class="wrap-picker" aria-label="Bouquet Paper Color">
+              <span class="wrap-label">Wrap:</span>
+              <button
+                type="button"
+                class="wrap-dot active"
+                data-color="#991b1b"
+                title="Velvet Crimson"
+                aria-label="Velvet Crimson Wrap"
+              ></button>
+              <button
+                type="button"
+                class="wrap-dot"
+                data-color="#f472b6"
+                title="Rose Blush"
+                aria-label="Rose Blush Wrap"
+              ></button>
+              <button
+                type="button"
+                class="wrap-dot"
+                data-color="#f3e8d8"
+                title="Warm Ivory"
+                aria-label="Warm Ivory Wrap"
+              ></button>
+              <button
+                type="button"
+                class="wrap-dot"
+                data-color="#581c87"
+                title="Royal Plum"
+                aria-label="Royal Plum Wrap"
+              ></button>
+              <button
+                type="button"
+                class="wrap-dot"
+                data-color="#4d7c0f"
+                title="Botanical Sage"
+                aria-label="Botanical Sage Wrap"
+              ></button>
+              <button
+                type="button"
+                class="wrap-dot"
+                data-color="#e5b869"
+                title="Champagne Gold"
+                aria-label="Champagne Gold Wrap"
+              ></button>
+
+              <label
+                class="custom-color-label"
+                title="Pick any custom wrap color"
+              >
+                <input
+                  type="color"
+                  id="wrapColorPicker"
+                  value="#991b1b"
+                  aria-label="Custom Wrap Color Picker"
+                />
+                <span class="custom-color-badge" id="customColorBadge"
+                  >Pick</span
+                >
+              </label>
+            </div>
+
+            <div class="stem-actions">
+              <button
+                type="button"
+                class="icon-pill-btn"
+                id="undoStemBtn"
+                disabled
+              >
+                Undo
+              </button>
+              <button
+                type="button"
+                class="icon-pill-btn"
+                id="clearBouquetBtn"
+                disabled
+              >
+                Clear
+              </button>
+            </div>
+          </div>
+
+          <p
+            class="builder-feedback"
+            id="builderFeedback"
+            aria-live="polite"
+          ></p>
+
+          <button
+            type="button"
+            class="finish-btn animate-item"
+            style="--stagger: 5"
+            id="finishBouquetBtn"
+          >
+            <span>Finish &amp; Preview Export</span>
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              width="18"
+              height="18"
+            >
+              <path
+                d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8l-6.2 4.5 2.4-7.4L2 9.4h7.6z"
+              />
+            </svg>
+          </button>
+        </div>
+
+        <!-- FINAL SHOWCASE / EXPORT PANEL (Shown after clicking Finish) -->
+        <div class="showcase-panel hidden" id="showcasePanel">
+          <div class="meaning-pills" id="meaningPills"></div>
+
+          <!-- Quick Wrap Color Adjuster on Export Screen Too -->
+          <div class="showcase-wrap-bar">
+            <span class="wrap-label">Wrap Shade:</span>
+            <div class="wrap-picker">
+              <button
+                type="button"
+                class="wrap-dot active"
+                data-color="#991b1b"
+                title="Velvet Crimson"
+                aria-label="Velvet Crimson Wrap"
+              ></button>
+              <button
+                type="button"
+                class="wrap-dot"
+                data-color="#f472b6"
+                title="Rose Blush"
+                aria-label="Rose Blush Wrap"
+              ></button>
+              <button
+                type="button"
+                class="wrap-dot"
+                data-color="#f3e8d8"
+                title="Warm Ivory"
+                aria-label="Warm Ivory Wrap"
+              ></button>
+              <button
+                type="button"
+                class="wrap-dot"
+                data-color="#581c87"
+                title="Royal Plum"
+                aria-label="Royal Plum Wrap"
+              ></button>
+              <button
+                type="button"
+                class="wrap-dot"
+                data-color="#4d7c0f"
+                title="Botanical Sage"
+                aria-label="Botanical Sage Wrap"
+              ></button>
+              <button
+                type="button"
+                class="wrap-dot"
+                data-color="#e5b869"
+                title="Champagne Gold"
+                aria-label="Champagne Gold Wrap"
+              ></button>
+              <label
+                class="custom-color-label"
+                title="Pick any custom wrap color"
+              >
+                <input
+                  type="color"
+                  id="showcaseColorPicker"
+                  value="#991b1b"
+                  aria-label="Showcase Custom Wrap Color Picker"
+                />
+                <span class="custom-color-badge">Pick</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="showcase-actions">
+            <button type="button" class="save-png-btn" id="savePngBtn">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                width="18"
+                height="18"
+              >
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              <span>Save Bouquet as PNG</span>
+            </button>
+
+            <button type="button" class="edit-again-btn" id="editAgainBtn">
+              Edit Flowers
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="../js/flowers.js"></script>
+  </body>
+</html>
