@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>21st Chapter — Enter Password</title>
+    <title>21st Chapter — For My Love</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -12,7 +12,8 @@
       rel="stylesheet"
     />
 
-    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="css/shared.css" />
+    <link rel="stylesheet" href="css/index.css" />
   </head>
   <body>
     <div class="ambient-bg" aria-hidden="true">
@@ -21,13 +22,12 @@
     </div>
 
     <main class="container">
-      <!-- LOCK SCREEN CARD -->
       <section
-        class="lock-card"
+        class="page-view lock-card is-active"
         id="lockCard"
         aria-label="Birthday Passcode Lock"
       >
-        <div class="badge" aria-hidden="true">
+        <div class="badge animate-item" style="--stagger: 1" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="currentColor" width="14" height="14">
             <path
               d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"
@@ -36,7 +36,7 @@
           <span>Chapter XXI</span>
         </div>
 
-        <header class="card-header">
+        <header class="card-header animate-item" style="--stagger: 2">
           <h1 class="title">Enter Password</h1>
           <p class="tooltip-hint" id="hintText">
             <svg
@@ -56,13 +56,12 @@
           </p>
         </header>
 
-        <!-- 4-Digit Passcode Indicator -->
         <div
-          class="pin-display"
+          class="pin-display animate-item"
+          style="--stagger: 3"
           id="pinDisplay"
           role="status"
           aria-live="polite"
-          aria-label="Passcode entry progress"
         >
           <span class="pin-slot" data-index="0"></span>
           <span class="pin-slot" data-index="1"></span>
@@ -72,8 +71,12 @@
 
         <p class="feedback-msg" id="feedbackMsg" aria-live="assertive"></p>
 
-        <!-- Tactile Number Pad -->
-        <div class="keypad" role="group" aria-label="Numeric Keypad">
+        <div
+          class="keypad animate-item"
+          style="--stagger: 4"
+          role="group"
+          aria-label="Numeric Keypad"
+        >
           <button type="button" class="key-btn" data-num="1">1</button>
           <button type="button" class="key-btn" data-num="2">2</button>
           <button type="button" class="key-btn" data-num="3">3</button>
@@ -117,7 +120,12 @@
           </button>
         </div>
 
-        <button type="button" class="submit-btn" id="submitBtn">
+        <button
+          type="button"
+          class="submit-btn animate-item"
+          style="--stagger: 5"
+          id="submitBtn"
+        >
           <span>Enter Password</span>
           <svg
             viewBox="0 0 24 24"
@@ -137,26 +145,151 @@
       </section>
 
       <section
-        class="unlocked-view hidden"
-        id="unlockedView"
+        class="page-view hub-card hidden"
+        id="hubView"
         aria-live="polite"
       >
-        <div class="heart-pulse" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="currentColor" width="36" height="36">
+        <div class="badge animate-item" style="--stagger: 1">
+          <svg viewBox="0 0 24 24" fill="currentColor" width="14" height="14">
             <path
               d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"
             />
           </svg>
+          <span>November 30 • 21st Birthday</span>
         </div>
-        <span class="unlocked-kicker">Unlocked • November 30</span>
-        <h2 class="unlocked-title">Happy 21st Birthday, My Love</h2>
-        <p class="unlocked-subtitle">Welcome to your birthday surprise.</p>
-        <button type="button" class="lock-again-btn" id="lockAgainBtn">
+
+        <header class="hub-header animate-item" style="--stagger: 2">
+          <h2 class="hub-title">Happy 21st Birthday</h2>
+          <p class="hub-subtitle">Choose a little surprise I made for you</p>
+        </header>
+
+        <!-- 3 Surprise Options -->
+        <nav class="options-grid" aria-label="Birthday Surprises">
+          <!-- Option 1: Flowers (Coming Soon) -->
+          <button
+            type="button"
+            class="option-tile is-soon animate-item"
+            style="--stagger: 3"
+            data-soon="Flowers"
+          >
+            <div class="option-icon">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                width="24"
+                height="24"
+              >
+                <circle cx="12" cy="12" r="3"></circle>
+                <path d="M12 2a3 3 0 0 1 3 3c0 1.38-.93 2.54-2.2 2.9"></path>
+                <path d="M12 2a3 3 0 0 0-3 3c0 1.38.93 2.54 2.2 2.9"></path>
+                <path d="M22 12a3 3 0 0 1-3 3c-1.38 0-2.54-.93-2.9-2.2"></path>
+                <path d="M22 12a3 3 0 0 0-3-3c-1.38 0-2.54.93-2.9 2.2"></path>
+                <path d="M12 22a3 3 0 0 1-3-3c0-1.38.93-2.54 2.2-2.9"></path>
+                <path d="M12 22a3 3 0 0 0 3-3c0-1.38-.93-2.54-2.2-2.9"></path>
+                <path d="M2 12a3 3 0 0 1 3-3c1.38 0 2.54.93 2.9 2.2"></path>
+                <path d="M2 12a3 3 0 0 0 3 3c1.38 0 2.54-.93 2.9-2.2"></path>
+              </svg>
+            </div>
+            <div class="option-info">
+              <span class="option-name">Flowers</span>
+              <span class="option-desc">A bouquet just for you</span>
+            </div>
+            <span class="option-tag">Next</span>
+          </button>
+
+          <!-- Option 2: Message (Active Page) -->
+          <a
+            href="pages/message.html"
+            class="option-tile is-featured animate-item"
+            style="--stagger: 4"
+            data-nav-link
+          >
+            <div class="option-icon">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                width="24"
+                height="24"
+              >
+                <path
+                  d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"
+                ></path>
+                <polyline points="22,6 12,13 2,6"></polyline>
+              </svg>
+            </div>
+            <div class="option-info">
+              <span class="option-name">Message</span>
+              <span class="option-desc">A letter written from my heart</span>
+            </div>
+            <span class="option-arrow" aria-hidden="true">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                width="18"
+                height="18"
+              >
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </span>
+          </a>
+
+          <!-- Option 3: Gallery (Coming Soon) -->
+          <button
+            type="button"
+            class="option-tile is-soon animate-item"
+            style="--stagger: 5"
+            data-soon="Gallery"
+          >
+            <div class="option-icon">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                width="24"
+                height="24"
+              >
+                <rect x="3" y="3" width="18" height="18" rx="3" ry="3"></rect>
+                <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                <polyline points="21 15 16 10 5 21"></polyline>
+              </svg>
+            </div>
+            <div class="option-info">
+              <span class="option-name">Gallery</span>
+              <span class="option-desc">Our favorite memories together</span>
+            </div>
+            <span class="option-tag">Next</span>
+          </button>
+        </nav>
+
+        <p class="hub-toast" id="hubToast" aria-live="polite"></p>
+
+        <button
+          type="button"
+          class="lock-again-btn animate-item"
+          style="--stagger: 6"
+          id="lockAgainBtn"
+        >
           Lock Screen
         </button>
       </section>
     </main>
 
-    <script src="script.js"></script>
+    <script src="js/index.js"></script>
   </body>
 </html>
