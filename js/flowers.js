@@ -659,7 +659,7 @@ document.addEventListener('DOMContentLoaded', () => {
     builderPanel.classList.add('hidden');
     showcasePanel.classList.remove('hidden');
 
-    stageBadgeText.textContent = 'Custom 21st Keepsake';
+    stageBadgeText.textContent = 'Your 21st Birthday Flowers';
     studioTitle.textContent = 'For My Favorite Person';
     studioSub.textContent = 'Tap 3D to pause/spin, drag to inspect, or save PNG';
     orbitHint.textContent = 'Drag • Tap 3D to toggle';
