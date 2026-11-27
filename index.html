@@ -165,11 +165,10 @@
 
         <!-- 3 Surprise Options -->
         <nav class="options-grid" aria-label="Birthday Surprises">
-          <!-- Option 1: Flowers (Coming Soon) -->
-          <!-- Option 1: Flowers (Active Page) -->
+          <!-- Option 1: Flowers -->
           <a
             href="pages/flowers.html"
-            class="option-tile is-featured animate-item"
+            class="option-tile animate-item"
             style="--stagger: 3"
             data-nav-link
           >
@@ -216,10 +215,10 @@
             </span>
           </a>
 
-          <!-- Option 2: Message (Active Page) -->
+          <!-- Option 2: Message -->
           <a
             href="pages/message.html"
-            class="option-tile is-featured animate-item"
+            class="option-tile animate-item"
             style="--stagger: 4"
             data-nav-link
           >
@@ -261,12 +260,12 @@
             </span>
           </a>
 
-          <!-- Option 3: Gallery (Coming Soon) -->
-          <button
-            type="button"
-            class="option-tile is-soon animate-item"
+          <!-- Option 3: Gallery -->
+          <a
+            href="pages/gallery.html"
+            class="option-tile animate-item"
             style="--stagger: 5"
-            data-soon="Gallery"
+            data-nav-link
           >
             <div class="option-icon">
               <svg
@@ -286,10 +285,24 @@
             </div>
             <div class="option-info">
               <span class="option-name">Gallery</span>
-              <span class="option-desc">Our favorite memories together</span>
+              <span class="option-desc">21 moments leading to your 21st</span>
             </div>
-            <span class="option-tag">Next</span>
-          </button>
+            <span class="option-arrow" aria-hidden="true">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                width="18"
+                height="18"
+              >
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </span>
+          </a>
         </nav>
 
         <p class="hub-toast" id="hubToast" aria-live="polite"></p>

@@ -7,15 +7,15 @@
 
 .lock-card,
 .hub-card {
-  padding: 36px 28px 32px;
+  padding: 36px 26px 32px;
   text-align: center;
 }
 
 .badge {
-  margin-bottom: 18px;
+  margin-bottom: 16px;
 }
 
-/* Lock Header */
+/* Header Typography */
 .card-header {
   margin-bottom: 24px;
 }
@@ -28,24 +28,128 @@
   line-height: 1.1;
   color: var(--text-main);
   letter-spacing: -0.01em;
-  margin-bottom: 10px;
+  margin-bottom: 8px;
 }
 
-.tooltip-hint {
-  display: inline-flex;
+.hub-subtitle {
+  font-size: 0.92rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+/* =========================================================
+   UNIFIED 3-OPTION TILES (EQUAL STYLING)
+   ========================================================= */
+.options-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin: 22px 0 20px;
+}
+
+.option-tile {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 18px;
+  border-radius: 20px;
+  background: var(--blush-tint);
+  border: 1.5px solid var(--border-rose);
+  text-decoration: none;
+  text-align: left;
+  color: var(--text-main);
+  font-family: var(--font-body);
+  cursor: pointer;
+  box-shadow: 0 6px 16px -4px rgba(153, 27, 27, 0.04);
+  transition: transform 0.25s var(--ease-spring), 
+              background-color 0.2s ease, 
+              border-color 0.2s ease, 
+              box-shadow 0.25s ease;
+}
+
+/* Unified Icon Badge: Solid Velvet Red across all three */
+.option-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: var(--primary-red);
+  color: #ffffff;
+  display: flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
-  background: var(--blush-tint);
-  color: var(--primary-red);
-  border: 1px solid var(--border-rose);
-  padding: 6px 14px;
-  border-radius: 999px;
-  font-size: 0.875rem;
-  font-weight: 500;
+  flex-shrink: 0;
+  box-shadow: 0 4px 10px rgba(185, 28, 28, 0.15);
+  transition: transform 0.25s var(--ease-spring), background-color 0.2s ease;
 }
 
-/* 4-Slot PIN Display */
+.option-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.option-name {
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--text-main);
+}
+
+.option-desc {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.option-arrow {
+  color: var(--primary-red);
+  display: flex;
+  align-items: center;
+  transition: transform 0.25s var(--ease-spring);
+}
+
+/* Hover effect applied equally to all three cards */
+.option-tile:hover {
+  transform: translateY(-3px);
+  background: #fff5f6;
+  border-color: var(--primary-red);
+  box-shadow: 0 12px 24px -6px rgba(185, 28, 28, 0.16);
+}
+
+.option-tile:hover .option-icon {
+  transform: rotate(-4deg) scale(1.05);
+  background: var(--primary-red-hover);
+}
+
+.option-tile:hover .option-arrow {
+  transform: translateX(4px);
+}
+
+.option-tile:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.lock-again-btn {
+  background: transparent;
+  border: 1px solid var(--border-rose);
+  color: var(--primary-red);
+  padding: 9px 20px;
+  border-radius: 999px;
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s var(--ease-spring);
+}
+
+.lock-again-btn:hover {
+  background: var(--blush-tint);
+  transform: translateY(-1px);
+}
+
+/* PIN Display */
 .pin-display {
   display: flex;
   justify-content: center;
@@ -93,19 +197,6 @@
   margin-bottom: 18px;
 }
 
-@keyframes shake {
-  0%, 100% { transform: translateX(0); }
-  20% { transform: translateX(-8px); }
-  40% { transform: translateX(8px); }
-  60% { transform: translateX(-6px); }
-  80% { transform: translateX(6px); }
-}
-
-.shake {
-  animation: shake 0.4s ease-in-out;
-}
-
-/* Keypad */
 .keypad {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -152,7 +243,6 @@
   background: var(--bg-page);
 }
 
-/* Primary Submit Button */
 .submit-btn {
   width: 100%;
   height: 54px;
@@ -173,10 +263,6 @@
   transition: transform 0.2s var(--ease-spring), box-shadow 0.25s ease, filter 0.25s ease;
 }
 
-.submit-btn svg {
-  transition: transform 0.25s var(--ease-spring);
-}
-
 .submit-btn:hover {
   filter: brightness(1.06);
   transform: translateY(-2px);
@@ -189,151 +275,6 @@
 
 .submit-btn:active {
   transform: translateY(1px) scale(0.98);
-}
-
-/* =========================================================
-   3-OPTION HUB STYLES
-   ========================================================= */
-.hub-header {
-  margin-bottom: 24px;
-}
-
-.hub-subtitle {
-  font-size: 0.92rem;
-  color: var(--text-muted);
-  line-height: 1.5;
-}
-
-.options-grid {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  margin-bottom: 16px;
-}
-
-.option-tile {
-  width: 100%;
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  padding: 16px 18px;
-  border-radius: 20px;
-  background: var(--bg-page);
-  border: 1.5px solid var(--border-rose);
-  text-decoration: none;
-  text-align: left;
-  color: var(--text-main);
-  font-family: var(--font-body);
-  cursor: pointer;
-  transition: transform 0.25s var(--ease-spring), background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.25s ease;
-}
-
-.option-tile.is-featured {
-  background: var(--blush-tint);
-  border-color: var(--primary-red);
-  box-shadow: 0 8px 20px -6px rgba(185, 28, 28, 0.16);
-}
-
-.option-tile:hover {
-  transform: translateY(-3px) scale(1.01);
-  background: var(--blush-tint);
-  border-color: var(--primary-red);
-  box-shadow: 0 12px 24px -8px rgba(185, 28, 28, 0.2);
-}
-
-.option-tile:active {
-  transform: scale(0.98);
-}
-
-.option-icon {
-  width: 48px;
-  height: 48px;
-  border-radius: 14px;
-  background: #ffffff;
-  border: 1px solid var(--border-rose);
-  color: var(--primary-red);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  transition: transform 0.25s var(--ease-spring), background-color 0.2s ease, color 0.2s ease;
-}
-
-.option-tile.is-featured .option-icon,
-.option-tile:hover .option-icon {
-  background: var(--primary-red);
-  border-color: var(--primary-red);
-  color: #ffffff;
-  transform: rotate(-4deg) scale(1.05);
-}
-
-.option-info {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
-.option-name {
-  font-family: var(--font-display);
-  font-size: 1.45rem;
-  font-weight: 700;
-  line-height: 1.15;
-  color: var(--text-main);
-}
-
-.option-desc {
-  font-size: 0.82rem;
-  color: var(--text-muted);
-}
-
-.option-arrow {
-  color: var(--primary-red);
-  display: flex;
-  align-items: center;
-  transition: transform 0.25s var(--ease-spring);
-}
-
-.option-tile:hover .option-arrow {
-  transform: translateX(4px);
-}
-
-.option-tag {
-  font-size: 0.72rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  padding: 4px 10px;
-  border-radius: 999px;
-  background: #ffffff;
-  border: 1px solid var(--border-rose);
-  color: var(--text-muted);
-}
-
-.hub-toast {
-  min-height: 20px;
-  font-size: 0.82rem;
-  font-weight: 500;
-  color: var(--primary-red);
-  margin-bottom: 14px;
-}
-
-.lock-again-btn {
-  background: transparent;
-  border: 1px solid var(--border-rose);
-  color: var(--primary-red);
-  padding: 9px 20px;
-  border-radius: 999px;
-  font-family: var(--font-body);
-  font-size: 0.82rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background-color 0.2s ease, transform 0.2s var(--ease-spring);
-}
-
-.lock-again-btn:hover {
-  background: var(--blush-tint);
-  transform: translateY(-1px);
 }
 
 @media (max-width: 380px) {

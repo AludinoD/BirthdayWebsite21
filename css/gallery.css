@@ -1,0 +1,616 @@
+/* Allow natural vertical scrolling for the 21 Moments timeline */
+body {
+  align-items: flex-start;
+  padding-top: 28px;
+  padding-bottom: 56px;
+}
+
+.gallery-container {
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
+/* Top Bar */
+.top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+
+.back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-rose);
+  color: var(--primary-red);
+  text-decoration: none;
+  font-size: 0.875rem;
+  font-weight: 600;
+  box-shadow: 0 6px 16px -4px rgba(153, 27, 27, 0.08);
+  transition: transform 0.2s var(--ease-spring), background-color 0.2s ease;
+}
+
+.back-btn:hover {
+  background: var(--blush-tint);
+  transform: translateY(-1px);
+}
+
+.progress-pill {
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-rose);
+  color: var(--primary-red);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+/* Hero Card */
+.gallery-hero {
+  padding: 36px 28px 30px;
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.gallery-hero .badge {
+  margin-bottom: 12px;
+}
+
+.gallery-title {
+  font-family: var(--font-display);
+  font-size: 2.6rem;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--text-main);
+  margin-bottom: 10px;
+}
+
+.gallery-sub {
+  max-width: 480px;
+  margin: 0 auto 22px;
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+/* Filter Bar */
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.filter-chip {
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--border-rose);
+  background: var(--bg-page);
+  color: var(--text-muted);
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.18s var(--ease-spring), background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.filter-chip:hover {
+  background: var(--blush-tint);
+  color: var(--primary-red);
+  transform: translateY(-1px);
+}
+
+.filter-chip.active {
+  background: linear-gradient(135deg, var(--primary-red) 0%, #991b1b 100%);
+  color: #ffffff;
+  border-color: transparent;
+  box-shadow: 0 6px 14px -4px rgba(185, 28, 28, 0.4);
+}
+
+/* =========================================================
+   21 MOMENTS TIMELINE & BENTO MEMORY CARDS
+   ========================================================= */
+.timeline-wrapper {
+  position: relative;
+  padding: 8px 0 16px;
+}
+
+.moments-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 22px;
+}
+
+.moment-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-rose);
+  border-radius: 24px;
+  padding: 14px 14px 18px;
+  box-shadow: 0 14px 30px -10px rgba(153, 27, 27, 0.1);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  opacity: 0;
+  transform: translateY(22px);
+  transition:
+    opacity 0.55s var(--ease-out-expo),
+    transform 0.55s var(--ease-out-expo),
+    box-shadow 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.moment-card.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.moment-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--primary-red);
+  box-shadow: 0 20px 38px -10px rgba(153, 27, 27, 0.18);
+}
+
+/* Highlight #21 Hero Card across full width */
+.moment-card.is-finale {
+  grid-column: 1 / -1;
+  background: linear-gradient(145deg, #ffffff 0%, #fff1f2 100%);
+  border: 1.5px solid #fda4af;
+}
+
+.moment-photo-box {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #ffe4e6;
+  margin-bottom: 14px;
+}
+
+.moment-card.is-finale .moment-photo-box {
+  aspect-ratio: 16 / 9;
+}
+
+.moment-photo-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.5s var(--ease-out-expo);
+}
+
+.moment-card:hover .moment-photo-box img {
+  transform: scale(1.04);
+}
+
+/* Fallback Aesthetic Placeholder before user adds images */
+.card-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: radial-gradient(circle at 30% 25%, #fff1f2 0%, #fecdd3 60%, #fda4af 100%);
+  color: var(--primary-red);
+  padding: 16px;
+  text-align: center;
+}
+
+.card-placeholder-num {
+  font-family: var(--font-display);
+  font-size: 2.6rem;
+  font-weight: 700;
+  line-height: 1;
+  opacity: 0.85;
+}
+
+.card-placeholder-text {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  opacity: 0.8;
+}
+
+.moment-number-pill {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(6px);
+  border: 1px solid var(--border-rose);
+  color: var(--primary-red);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+.moment-tag-pill {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgba(42, 10, 16, 0.68);
+  color: #ffffff;
+  font-size: 0.68rem;
+  font-weight: 600;
+}
+
+.moment-meta {
+  padding: 0 4px;
+}
+
+.moment-date {
+  display: block;
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--primary-red);
+  margin-bottom: 4px;
+}
+
+.moment-title {
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 700;
+  line-height: 1.18;
+  color: var(--text-main);
+  margin-bottom: 6px;
+}
+
+.moment-caption {
+  font-size: 0.84rem;
+  line-height: 1.55;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+}
+
+.moment-read-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--primary-red);
+}
+
+/* Footer */
+.gallery-footer {
+  margin-top: 36px;
+  text-align: center;
+  padding: 28px 20px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-rose);
+  border-radius: 24px;
+}
+
+.footer-script {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.45rem;
+  font-weight: 600;
+  color: var(--text-main);
+  margin-bottom: 16px;
+}
+
+.return-hub-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 24px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--primary-red) 0%, #991b1b 100%);
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 0.88rem;
+  font-weight: 600;
+  box-shadow: 0 8px 20px -6px rgba(185, 28, 28, 0.45);
+  transition: transform 0.2s var(--ease-spring);
+}
+
+.return-hub-btn:hover {
+  transform: translateY(-2px);
+}
+
+/* =========================================================
+   3D FLIP POLAROID LIGHTBOX MODAL
+   ========================================================= */
+.lightbox-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(42, 10, 16, 0.72);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  animation: fadeInModal 0.25s ease forwards;
+}
+
+@keyframes fadeInModal {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.lightbox-shell {
+  width: 100%;
+  max-width: 430px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.lightbox-top-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.lb-index-badge {
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--primary-red);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.lb-close-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--text-main);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.2s var(--ease-spring), background-color 0.2s ease;
+}
+
+.lb-close-btn:hover {
+  background: #ffffff;
+  transform: scale(1.08);
+}
+
+/* 3D Flip Container */
+.polaroid-scene {
+  perspective: 1200px;
+  width: 100%;
+  height: 440px;
+}
+
+.polaroid-card {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.7s var(--ease-out-expo);
+}
+
+.polaroid-card.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.polaroid-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  background: #ffffff;
+  border-radius: 26px;
+  padding: 18px 18px 24px;
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.28);
+  display: flex;
+  flex-direction: column;
+}
+
+.polaroid-photo-frame {
+  position: relative;
+  width: 100%;
+  height: 255px;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #ffe4e6;
+  margin-bottom: 16px;
+  flex-shrink: 0;
+}
+
+.polaroid-photo-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.polaroid-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 30% 25%, #fff1f2 0%, #fecdd3 60%, #fda4af 100%);
+  color: var(--primary-red);
+}
+
+.ph-number {
+  font-family: var(--font-display);
+  font-size: 3.5rem;
+  font-weight: 700;
+}
+
+.ph-hint {
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.polaroid-caption-area {
+  text-align: center;
+  padding: 0 6px;
+}
+
+.lb-date {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--primary-red);
+  margin-bottom: 4px;
+}
+
+.lb-title {
+  font-family: var(--font-display);
+  font-size: 1.65rem;
+  font-weight: 700;
+  color: var(--text-main);
+  margin-bottom: 6px;
+}
+
+.lb-short-caption {
+  font-size: 0.86rem;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+/* Back Face of Polaroid */
+.polaroid-back {
+  transform: rotateY(180deg);
+  background: linear-gradient(160deg, #fff1f2 0%, #ffffff 100%);
+  border: 2px solid #fecdd3;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 32px 26px;
+}
+
+.back-wax-mini {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #dc2626 0%, #7f1d1d 100%);
+  color: #fecdd3;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 14px;
+  box-shadow: 0 6px 14px rgba(153, 27, 27, 0.3);
+}
+
+.back-label {
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--primary-red);
+  margin-bottom: 6px;
+}
+
+.back-heading {
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--text-main);
+  margin-bottom: 14px;
+}
+
+.back-story-text {
+  font-size: 0.94rem;
+  line-height: 1.7;
+  color: var(--text-main);
+  margin-bottom: 20px;
+}
+
+.back-footer-sign {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--primary-red);
+}
+
+/* Lightbox Bottom Nav Bar */
+.lightbox-nav-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.nav-arrow-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  border: none;
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--text-main);
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.18s var(--ease-spring), background-color 0.2s ease;
+}
+
+.nav-arrow-btn:hover {
+  background: #ffffff;
+  transform: translateY(-1px);
+}
+
+.flip-note-btn {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 11px 16px;
+  border-radius: 999px;
+  border: none;
+  background: linear-gradient(135deg, var(--primary-red) 0%, #991b1b 100%);
+  color: #ffffff;
+  font-family: var(--font-body);
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 8px 20px -4px rgba(185, 28, 28, 0.5);
+  transition: transform 0.18s var(--ease-spring), filter 0.2s ease;
+}
+
+.flip-note-btn:hover {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+}
+
+@media (max-width: 600px) {
+  .moments-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .gallery-title {
+    font-size: 2.15rem;
+  }
+
+  .polaroid-scene {
+    height: 425px;
+  }
+}
